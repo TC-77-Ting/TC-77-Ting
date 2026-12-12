@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFCF6">
+<title>珠海・澳門｜小旅行繪本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#FFFCF6;--ink:#3E3A39;--pink:#F2A497;--yellow:#F6D27A;
+ --blue:#A8D3E6;--green:#B9DAA5;--muted:#817A72;--white:#fffefa;
+ --line:3px solid var(--ink);--radius:25px;--shadow:4px 5px 0 var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Huninn","Noto Sans TC",sans-serif;line-height:1.65}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,252,246,.96);border-bottom:var(--line);padding:10px 14px;backdrop-filter:blur(8px)}
+.nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:18px;font-weight:bold;white-space:nowrap}
+.navlinks{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+.navlinks a{white-space:nowrap;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;background:var(--white)}
+.navlinks a:hover{background:var(--yellow)}
+.wrap{width:min(100% - 28px,1000px);margin:auto}
+section{padding:28px 0;scroll-margin-top:76px}
+.hero{padding-top:26px}
+.hero-card{background:var(--yellow);border:var(--line);border-radius:32px;box-shadow:var(--shadow);padding:20px;overflow:hidden;position:relative}
+.eyebrow{font-size:13px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(34px,8vw,62px);line-height:1.15;margin:8px 0}
+.hero-sub{font-size:17px;margin:6px 0 16px}
+.hero-art{width:100%;max-height:260px;display:block;margin:0 auto}
+.countdown{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.countbox{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:9px 14px;min-width:100px;text-align:center}
+.countbox strong{display:block;font-size:29px;line-height:1.15}
+.countbox span{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font-size:12px;background:var(--white)}
+.section-title{font-size:27px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.section-title .dot{width:17px;height:17px;border:2px solid var(--ink);border-radius:50%;background:var(--pink);display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--white);border:var(--line);border-radius:var(--radius);padding:16px;box-shadow:3px 4px 0 var(--ink)}
+.flight{background:var(--blue)}
+.flight-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.flight h3{margin:4px 0 10px;font-size:21px}
+.flight-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.airport strong{font-size:27px;display:block}
+.airport small{font-size:12px}
+.plane{font-size:24px}
+.flight-meta{border-top:2px dashed var(--ink);margin-top:12px;padding-top:9px;font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hotel{background:var(--green)}
+.hotel:nth-child(2){background:#F8D9C9}
+.hotel:nth-child(3){background:#D9EAF1}
+.hotel h3{margin:5px 0;font-size:19px}
+.hotel p{margin:5px 0;font-size:13px}
+.hotel .dates{font-weight:bold;font-size:13px}
+.hotel .address{border-top:2px dashed var(--ink);padding-top:8px;margin-top:9px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 3px 12px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:2px solid var(--ink);border-radius:16px;background:var(--white);padding:8px 13px;min-width:82px;transition:transform .22s,background .22s}
+.tab small{display:block;font-size:11px;color:var(--muted)}
+.tab.active{background:var(--pink);box-shadow:3px 3px 0 var(--ink);transform:translateY(-3px) scale(1.03)}
+.day-panel{animation:pop .28s ease both}
+@keyframes pop{0%{opacity:.5;transform:translateY(8px) scale(.985)}65%{transform:translateY(-3px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.day-head{background:var(--yellow);border:var(--line);border-radius:20px;padding:12px 15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.day-head h3{margin:0;font-size:21px}
+.timeline{position:relative;padding-left:25px}
+.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;border-left:3px dashed #B9AFA3}
+.stop{position:relative;margin:0 0 13px;background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:12px 13px}
+.stop:before{content:"";position:absolute;left:-24px;top:17px;width:13px;height:13px;background:var(--pink);border:2px solid var(--ink);border-radius:50%}
+.stop h4{margin:0 0 5px;font-size:17px}
+.stop p{margin:0;color:var(--muted);font-size:12px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:11px;border:1.5px solid var(--ink);border-radius:999px;padding:2px 8px;background:var(--blue)}
+.tag.walk{background:var(--green)}.tag.must{background:var(--pink);font-weight:bold}.tag.note{background:var(--yellow)}
+.day-note{font-size:12px;color:var(--muted);margin:10px 2px 0}
+.todo-card{background:#F8D9C9}
+.todo-list{display:grid;gap:9px}
+.todo{display:flex;align-items:flex-start;gap:10px;background:var(--white);border:2px solid var(--ink);border-radius:15px;padding:10px 12px}
+.todo input{width:19px;height:19px;accent-color:#6B9C69;margin-top:3px;flex:0 0 auto}
+.todo label{flex:1}
+.todo.done label{text-decoration:line-through;color:#8D877F}
+.todo-date{display:block;font-size:11px;color:var(--muted)}
+.progress{height:12px;border:2px solid var(--ink);border-radius:99px;background:var(--white);overflow:hidden;margin:12px 0 4px}
+.progress>div{height:100%;width:0;background:var(--green);transition:width .2s}
+.footer{text-align:center;padding:25px 10px 40px;color:var(--muted);font-size:12px}
+.small-note{font-size:12px;color:var(--muted)}
+.icon{width:22px;height:22px;vertical-align:middle}
+@media(max-width:650px){
+ .brand{font-size:15px}.nav{align-items:flex-start;flex-direction:column;gap:7px}
+ .navlinks{width:100%}.grid{grid-template-columns:1fr}
+ .hero-card{padding:17px}.hero-art{max-height:190px}
+ .flight-route{gap:4px}.airport strong{font-size:23px}
+ section{padding:22px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <nav class="nav">
+  <div class="brand">✿ 珠海・澳門小旅行</div>
+  <div class="navlinks">
+   <a href="#home">首頁</a><a href="#flights">航班</a><a href="#itinerary">每日行程</a><a href="#hotels">住宿</a><a href="#todo">待辦</a>
+  </div>
+ </nav>
+</header>
+<main class="wrap">
+<section class="hero" id="home">
+ <div class="hero-card">
+  <div class="eyebrow">2027.01.14 — 01.21　✦ 8 DAYS TRIP</div>
+  <h1>珠海・澳門<br>一起去旅行吧！</h1>
+  <p class="hero-sub">把海風、街景和美好回憶，通通收進這本旅行繪本。</p>
+  <svg class="hero-art" viewBox="0 0 760 255" role="img" aria-label="珠海與澳門的繪本風海岸、城市與觀光塔插畫">
+   <path d="M0 202 Q100 178 190 203 T380 198 T570 199 T760 194 V255 H0Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="4"/>
+   <path d="M0 218 Q90 205 180 222 T360 218 T540 219 T760 214" fill="none" stroke="#3E3A39" stroke-width="3"/>
+   <circle cx="625" cy="54" r="31" fill="#F2A497" stroke="#3E3A39" stroke-width="4"/>
+   <path d="M50 197V106H94V197M60 106V86H84V106M43 197H102" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M120 197V128H174V197M132 128V112H162V128M112 197H183" fill="#F6D27A" stroke="#3E3A39" stroke-width="4"/>
+   <path d="M214 197V88H260V197M225 88V70H249V88M205 197H270" fill="#F2A497" stroke="#3E3A39" stroke-width="4"/>
+   <path d="M300 197V122L329 91L358 122V197Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="4"/>
+   <path d="M316 197V145H342V197M329 91V72" fill="none" stroke="#3E3A39" stroke-width="4"/>
+   <path d="M405 197V132H476V197M416 132V113H465V132M430 113V92H451V113" fill="#B9DAA5" stroke="#3E3A39" stroke-width="4"/>
+   <path d="M514 197L540 82L566 197M526 143H554M532 116H548M540 82V63" fill="none" stroke="#3E3A39" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M585 197V143Q585 118 610 118Q635 118 635 143V197" fill="#F6D27A" stroke="#3E3A39" stroke-width="4"/>
+   <path d="M595 197V145Q595 128 610 128Q625 128 625 145V197" fill="none" stroke="#3E3A39" stroke-width="3"/>
+   <path d="M674 197V129H721V197M686 129V111H709V129" fill="#F2A497" stroke="#3E3A39" stroke-width="4"/>
+   <path d="M24 66q15-17 30 0q15-17 30 0M380 48q15-17 30 0q15-17 30 0" fill="none" stroke="#3E3A39" stroke-width="4" stroke-linecap="round"/>
+   <path d="M270 35q-10-10-20 0q10 10 20 0m10-10q-7-7-14 0q7 7 14 0" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>
+   <path d="M700 43q-10-10-20 0q10 10 20 0" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2"/>
+   <path d="M370 204q20-16 40 0M470 225q20-16 40 0M100 231q20-16 40 0" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="countdown">
+   <div class="countbox"><strong id="daysLeft">—</strong><span>距離出發（天）</span></div>
+   <div class="countbox"><strong>8</strong><span>旅行天數</span></div>
+   <div class="countbox"><strong>2</strong><span>城市探索</span></div>
+  </div>
+  <p class="small-note">出發日：2027 年 1 月 14 日（四）｜回程日：1 月 21 日（四）</p>
+ </div>
+</section>
+
+<section id="flights">
+ <h2 class="section-title"><span class="dot"></span>✈️ 航班小卡</h2>
+ <div class="grid">
+  <article class="card flight">
+   <div class="flight-top"><span class="pill">去程・1/14（四）</span><b>星宇航空</b></div>
+   <h3>JX205</h3>
+   <div class="flight-route">
+    <div class="airport"><strong>16:20</strong><small>起飛時間</small></div>
+    <div class="plane">✈ →</div>
+    <div class="airport" style="text-align:right"><strong>18:20</strong><small>抵達時間</small></div>
+   </div>
+   <div class="flight-meta"><span>出發：台灣（機場待確認）</span><span>抵達：澳門機場</span></div>
+  </article>
+  <article class="card flight">
+   <div class="flight-top"><span class="pill">回程・1/21（四）</span><b>星宇航空</b></div>
+   <h3>JX206</h3>
+   <div class="flight-route">
+    <div class="airport"><strong>20:35</strong><small>起飛時間</small></div>
+    <div class="plane">✈ →</div>
+    <div class="airport" style="text-align:right"><strong>22:25</strong><small>抵達時間</small></div>
+   </div>
+   <div class="flight-meta"><span>出發：澳門機場</span><span>抵達：台灣（機場待確認）</span></div>
+  </article>
+ </div>
+ <p class="small-note">※ 航班時間依你提供的資料整理；去程台灣出發機場及回程抵達機場尚未提供，請以航空公司訂位資訊為準。</p>
+</section>
+
+<section id="itinerary">
+ <h2 class="section-title"><span class="dot"></span>🗓️ 每日旅行日記</h2>
+ <div class="tabs" id="dayTabs" role="tablist" aria-label="選擇旅遊日期"></div>
+ <div id="dayContent" class="day-panel" aria-live="polite"></div>
+</section>
+
+<section id="hotels">
+ <h2 class="section-title"><span class="dot"></span>🏡 住宿小屋</h2>
+ <div class="grid">
+  <article class="card hotel">
+   <span class="pill">第一間・珠海</span>
+   <h3>🎵 Palm Music 棕樂飯店</h3>
+   <p><b>珠海情侶路海濱泳場店</b></p>
+   <p class="dates">入住 1/14（四）14:00 後<br>退房 1/16（六）12:00 前</p>
+   <p class="address">📍 珠海市香洲區園林路 51 號 101 號商鋪</p>
+  </article>
+  <article class="card hotel">
+   <span class="pill">第二間・珠海</span>
+   <h3>🏠 珠海蔓蕾智慧公寓</h3>
+   <p><b>橫琴口岸華髮廣場店</b></p>
+   <p class="dates">入住 1/16（六）14:00–03:00<br>退房 1/18（一）12:00 前</p>
+   <p class="address">📍 珠海市香洲區琴海東路 999 號天啟 T1 棟 1 樓</p>
+  </article>
+  <article class="card hotel">
+   <span class="pill">第三間・澳門</span>
+   <h3>🏨 澳門百老匯飯店</h3>
+   <p><b>路氹城</b></p>
+   <p class="dates">入住 1/18（一）15:00 後<br>退房 1/21（四）11:00 前</p>
+   <p class="address">📍 澳門路氹城蓮花海濱大馬路</p>
+  </article>
+ </div>
+</section>
+
+<section id="todo">
+ <h2 class="section-title"><span class="dot"></span>🎒 出發前待辦清單</h2>
+ <div class="card todo-card">
+  <p style="margin-top:0">一項一項完成，準備好就出發！勾選狀態會保存在這台裝置的瀏覽器中。</p>
+  <div class="todo-list" id="todoList">
+   <div class="todo"><input type="checkbox" id="t1"><label for="t1">選擇飛機座位<span class="todo-date">2027/01/12 下午 16:20</span></label><span class="pill">重要</span></div>
+   <div class="todo"><input type="checkbox" id="t2"><label for="t2">開通微信支付<span class="todo-date">出發前完成</span></label></div>
+   <div class="todo"><input type="checkbox" id="t3"><label for="t3">開通支付寶<span class="todo-date">出發前完成</span></label></div>
+   <div class="todo"><input type="checkbox" id="t4"><label for="t4">購買網路／漫遊方案<span class="todo-date">出發前完成</span></label></div>
+   <div class="todo"><input type="checkbox" id="t5"><label for="t5">購買旅遊平安險及不便險<span class="todo-date">出發前完成</span></label></div>
+  </div>
+  <div class="progress"><div id="progressFill"></div></div>
+  <div class="small-note" id="progressText">完成 0 / 5 項</div>
+ </div>
+</section>
+</main>
+<footer class="footer">✿ 願這趟珠海・澳門之旅，沿途都是好風景。<br>Made with little travel dreams · 2027</footer>
+
+<script>
+const days = [
+ {date:"1/14",dow:"四",title:"抵達澳門・入住珠海",note:"抵達後前往飯店，附近買宵夜；跨境交通及移動時間請依當天狀況安排。",items:[
+  ["抵達澳門機場","抵達後辦理入境、領取行李","交通待安排","note"],
+  ["入住棕樂飯店","Palm Music 棕樂飯店（珠海情侶路海濱泳場店）","交通待安排",""],
+  ["附近買宵夜","飯店周邊自由覓食，早點休息","步行／依現場安排","walk"]
+ ]},
+ {date:"1/15",dow:"五",title:"珠海城市散策",note:"由市區景點一路玩到夜市，景點停留時間可依喜好調整。",items:[
+  ["棕樂飯店","早餐、整理後出發","出發",""],
+  ["圓明新園","欣賞園林景觀","交通待安排","must"],
+  ["北山大院","逛文創街區、感受老街氛圍","交通待安排","must"],
+  ["珠海萬象城","購物、用餐與休息","交通待安排",""],
+  ["夏灣夜市","夜市美食與夜間散步","交通待安排","must"]
+ ]},
+ {date:"1/16",dow:"六",title:"長隆海洋王國日",note:"退房後先到蔓蕾公寓寄放行李，再前往長隆；請留意公寓入住時段。",items:[
+  ["棕樂飯店退房","退房時間：12:00 前","整理行李",""],
+  ["蔓蕾公寓","先寄放行李（入住 14:00–03:00）","交通待安排","note"],
+  ["長隆海洋王國","安排園區遊玩，建議預留充足時間","交通待安排","must"],
+  ["勵駿龐都廣場","晚間逛街、用餐","交通待安排",""]
+ ]},
+ {date:"1/17",dow:"日",title:"珠海海岸風景日",note:"以景觀、海岸與商圈為主；索道營運及天候請出發前再次確認。",items:[
+  ["蔓蕾公寓","早餐後出發","出發",""],
+  ["景山觀光索道","搭乘索道欣賞城市景色","交通待安排","must"],
+  ["情侶路","沿海散步、拍照","交通待安排","must"],
+  ["日月貝／海韻城","欣賞地標建築、逛商場","交通待安排","must"],
+  ["富華里商業街","晚餐、逛街","交通待安排",""]
+ ]},
+ {date:"1/18",dow:"一",title:"移動澳門・路氹地標巡禮",note:"退房後前往澳門百老匯寄放行李；飯店正式入住時間為 15:00 後。",items:[
+  ["蔓蕾公寓退房","退房時間：12:00 前","整理行李",""],
+  ["澳門百老匯","寄放行李，15:00 後辦理入住","交通待安排","note"],
+  ["威尼斯人購物中心","室內運河、購物與拍照","交通待安排","must"],
+  ["新濠影滙・8 字摩天輪","欣賞獨特摩天輪景觀","交通待安排","must"],
+  ["巴黎人鐵塔","地標拍照","交通待安排","must"],
+  ["倫敦人","欣賞英倫風格建築與夜景","交通待安排","must"]
+ ]},
+ {date:"1/19",dow:"二",title:"澳門半島・世界遺產散步",note:"老城區景點多可步行串連，實際路線依人潮、體力與開放時間調整。",items:[
+  ["澳門百老匯","飯店出發","出發",""],
+  ["大砲台","歷史古蹟與城市景觀","交通待安排","must"],
+  ["大三巴牌坊","澳門代表性地標","步行／依現場安排","must"],
+  ["戀愛巷","彩色街景拍照","步行",""],
+  ["手信街","挑選澳門伴手禮","步行",""],
+  ["玫瑰堂","參觀歷史教堂","步行","must"],
+  ["議事亭前地","欣賞葡式建築與廣場","步行","must"],
+  ["新葡京","欣賞建築外觀","交通待安排",""],
+  ["永利澳門・金錢樹","欣賞表演及酒店空間","交通待安排","must"]
+ ]},
+ {date:"1/20",dow:"三",title:"氹仔散策・水舞間",note:"水舞間已安排 16:30，建議提早抵達場館，並預留入場時間。",items:[
+  ["澳門百老匯","早餐後出發","出發",""],
+  ["官也街","逛特色小店、品嚐在地美食","交通待安排","must"],
+  ["新濠天地","逛商場、前往表演場館","交通待安排",""],
+  ["水舞間","表演時間：16:30，建議提早到場","交通待安排","must"],
+  ["永利皇宮","欣賞建築、噴泉及夜景","交通待安排","must"]
+ ]},
+ {date:"1/21",dow:"四",title:"最後採買・平安返家",note:"飯店退房時間 11:00 前；請預留前往機場、報到及出境所需時間。",items:[
+  ["澳門百老匯退房","整理行李，11:00 前退房","整理行李",""],
+  ["午餐","享用旅程最後一餐","地點待安排",""],
+  ["最後購物・伴手禮","補買想帶回家的紀念品","交通待安排",""],
+  ["回飯店拿行李","確認護照、行李與隨身物品","交通待安排","note"],
+  ["前往澳門機場","搭乘 JX206，20:35 起飛","交通待安排","must"]
+ ]}
+];
+const tabs=document.getElementById('dayTabs');
+const content=document.getElementById('dayContent');
+function renderDay(index){
+ const d=days[index];
+ tabs.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-selected',i===index?'true':'false')});
+ content.innerHTML=`<div class="day-head"><div><span class="pill">DAY ${String(index+1).padStart(2,'0')}</span><h3>${d.title}</h3></div><b>${d.date}（${d.dow}）</b></div>
+ <div class="timeline">${d.items.map((it,i)=>`<article class="stop"><h4>${String(i+1).padStart(2,'0')}．${it[0]}</h4><p>${it[1]}</p><div class="tags"><span class="tag ${it[2].includes('步行')?'walk':'note'}">${it[2]}</span>${it[3]==='must'?'<span class="tag must">★ 必去</span>':''}</div></article>`).join('')}</div><p class="day-note">✎ ${d.note}</p>`;
+}
+days.forEach((d,i)=>{const b=document.createElement('button');b.className='tab'+(i===0?' active':'');b.type='button';b.role='tab';b.setAttribute('aria-selected',i===0?'true':'false');b.innerHTML=`<b>DAY ${String(i+1).padStart(2,'0')}</b><small>${d.date}（${d.dow}）</small>`;b.addEventListener('click',()=>renderDay(i));tabs.appendChild(b)});
+renderDay(0);
+const target=new Date('2027-01-14T00:00:00+08:00');
+function updateCountdown(){const now=new Date();const today=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const diff=Math.ceil((target-today)/(1000*60*60*24));document.getElementById('daysLeft').textContent=Math.max(0,diff)}
+updateCountdown();
+const checks=[...document.querySelectorAll('#todoList input')];
+function updateTodos(){let done=0;checks.forEach(c=>{if(c.checked)done++;c.closest('.todo').classList.toggle('done',c.checked)});document.getElementById('progressFill').style.width=(done/checks.length*100)+'%';document.getElementById('progressText').textContent=`完成 ${done} / ${checks.length} 項`;}
+checks.forEach(c=>{const saved=localStorage.getItem('zhuhai-macau-'+c.id);c.checked=saved==='1';c.addEventListener('change',()=>{localStorage.setItem('zhuhai-macau-'+c.id,c.checked?'1':'0');updateTodos()})});
+updateTodos();
+</script>
+</body>
+</html>
